@@ -2017,7 +2017,6 @@ html.page-loader-pending body::after {
     border: 1px solid rgba(255, 246, 249, 0.12);
     border-radius: var(--domix-card-radius);
     background: linear-gradient(135deg, rgba(255, 246, 249, 0.055), rgba(2, 8, 23, 0.52));
-    backdrop-filter: blur(14px);
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
     transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
@@ -2047,6 +2046,11 @@ html.page-loader-pending body::after {
 
 .show-card-date {
     display: none;
+}
+
+.show-card-set-time {
+    text-transform: none;
+    white-space: nowrap;
 }
 
 .shows-mobile-description {
@@ -7088,7 +7092,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         border-radius: 8px;
         background: var(--subpage-mobile-card-bg);
         box-shadow: var(--subpage-mobile-card-shadow);
-        backdrop-filter: none;
     }
 
     .show-card time {
@@ -8117,6 +8120,10 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     .show-card {
         gap: 0 0.65rem;
         padding-right: 0.85rem;
+    }
+
+    .show-card h3.show-card-title--nowrap {
+        font-size: clamp(0.75rem, 4.1vw, 1.18rem);
     }
 
     .show-card .show-card-action {
