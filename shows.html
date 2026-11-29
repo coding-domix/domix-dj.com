@@ -404,21 +404,37 @@
     <script>
         const UPCOMING_SHOW_GRACE_DAYS = 1;
 
-        document.querySelectorAll('.shows-list .show-card').forEach((showCard) => {
-            const dateValue = showCard.querySelector('time[datetime]')?.getAttribute('datetime');
-            const dateParts = dateValue?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-
-            if (!dateParts) return;
-
-            const year = Number(dateParts[1]);
-            const month = Number(dateParts[2]);
-            const day = Number(dateParts[3]);
-            const hideAfter = new Date(year, month - 1, day + UPCOMING_SHOW_GRACE_DAYS + 1);
-
-            if (Date.now() >= hideAfter.getTime()) {
-                showCard.hidden = true;
-            }
+        const upcomingShowCards = document.querySelectorAll('#upcoming-shows-title + .shows-list .show-card');
+        const upcomingShowDateFormatter = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Vienna',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
         });
+
+        function updateUpcomingShows() {
+            const { year, month, day } = Object.fromEntries(
+                upcomingShowDateFormatter.formatToParts(new Date()).map(({ type, value }) => [type, value])
+            );
+            const currentMonth = `${year}-${month}`;
+            const cutoff = new Date(`${currentMonth}-${day}T00:00:00Z`);
+            cutoff.setUTCDate(cutoff.getUTCDate() - UPCOMING_SHOW_GRACE_DAYS);
+            const cutoffDay = cutoff.toISOString().slice(0, 10);
+
+            upcomingShowCards.forEach((showCard) => {
+                const dateValue = showCard.querySelector('time[datetime]')?.dateTime ?? '';
+
+                if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+                    showCard.hidden = dateValue < cutoffDay;
+                } else if (/^\d{4}-\d{2}$/.test(dateValue)) {
+                    showCard.hidden = dateValue < currentMonth;
+                }
+            });
+        }
+
+        updateUpcomingShows();
+        window.addEventListener('pageshow', updateUpcomingShows);
+        window.setInterval(updateUpcomingShows, 60_000);
 
         const showGalleries = {
             'the-blowing-marchegg': {
