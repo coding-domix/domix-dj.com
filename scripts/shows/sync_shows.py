@@ -13,6 +13,8 @@ Regeln:
 - Händisch gepflegte Karten bleiben unverändert. Automatisch angelegte
   Karten (data-source="kalender") werden ergänzt oder entfernt.
 - "vorläufig" im Titel → nur Monat anzeigen (XX.MM.JJJJ).
+- Cleanup: Karten mit vergangenem Datum (auch händische) fliegen aus
+  "Next Shows" raus. Die Rubrik "Past Shows" bleibt unberührt.
 
 Aufruf:
   python3 scripts/shows/sync_shows.py events.json [--dry-run]
@@ -27,6 +29,7 @@ import sys
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 SHOWS = ROOT / "shows.html"
@@ -149,12 +152,15 @@ def main(argv: list[str]) -> int:
 
     doc = SHOWS.read_text(encoding="utf-8")
     start, end, cards = split_list(doc)
-    today = date.today().isoformat()
+    today = datetime.now(ZoneInfo("Europe/Vienna")).date().isoformat()
 
-    kept, added, removed, unmatched_manual = [], [], [], []
+    kept, added, removed, unmatched_manual, past = [], [], [], [], []
     for card in cards:
         key = card_key(card)
         auto = 'data-source="kalender"' in card
+        if key and key < today[: len(key)]:
+            past.append(key)          # vergangene Shows aus "Next Shows" entfernen (Cleanup)
+            continue
         if auto and key not in wanted:
             removed.append(key)
             continue
@@ -174,6 +180,7 @@ def main(argv: list[str]) -> int:
 
     print(f"Gigs im Kalender: {len(gigs)}")
     print("Neu: " + (", ".join(added) if added else "keine"))
+    print("Entfernt (vergangen, Cleanup): " + (", ".join(past) if past else "keine"))
     print("Entfernt (automatische Karten ohne Kalendertermin): " + (", ".join(removed) if removed else "keine"))
     if unmatched_manual:
         print("Hinweis, händische Karten ohne passenden Kalendertermin: " + ", ".join(unmatched_manual))
