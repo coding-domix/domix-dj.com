@@ -1,1 +1,3 @@
 output/playwright/
+__pycache__/
+*.pyc

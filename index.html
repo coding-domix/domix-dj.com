@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Offizielle Website von DOMIX, DJ und Producer aus Oesterreich.">
     <link rel="canonical" href="https://domix-dj.com/">
-    <title>DOMIX - DJ & Music Producer</title>
+    <title>DOMIX - DJ &amp; Music Producer</title>
     <meta property="og:title" content="DOMIX - DJ &amp; Music Producer">
     <meta property="og:description" content="Offizielle Website von DOMIX, DJ und Producer aus Oesterreich.">
     <meta property="og:type" content="website">
@@ -20,6 +20,23 @@
     <meta name="twitter:title" content="DOMIX - DJ &amp; Music Producer">
     <meta name="twitter:description" content="Offizielle Website von DOMIX, DJ und Producer aus Oesterreich.">
     <meta name="twitter:image" content="https://domix-dj.com/images/social-preview/domix-home-preview.jpg">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "MusicGroup",
+            "name": "DOMIX",
+            "url": "https://domix-dj.com/",
+            "image": "https://domix-dj.com/images/social-preview/domix-home-preview.jpg",
+            "description": "DJ und Producer aus Österreich.",
+            "genre": ["Tech House", "Drum & Bass", "Techno"],
+            "sameAs": [
+                "https://www.instagram.com/domix.dj",
+                "https://www.tiktok.com/@domix.dj",
+                "https://soundcloud.com/domix_dj",
+                "https://linktr.ee/domix.dj"
+            ]
+        }
+    </script>
     <link rel="preload" href="images/domix/hero/stage-main.webp" as="image" type="image/webp">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/site.js" defer></script>
@@ -39,7 +56,7 @@
     <header class="hero home-hero">
         <img class="home-hero-bg-wordmark" src="images/domix/brand/domix-outline.webp" srcset="images/domix/brand/domix-outline.webp 1920w" sizes="(max-width: 900px) 100vw, 72vw" alt="" aria-hidden="true" width="1920" height="576" decoding="async">
 
-        <span class="brand" aria-label="DOMIX"><img src="images/domix/brand/domix_logo.svg" alt="Domix" width="2000" height="600" decoding="async"></span>
+        <span class="brand"><img src="images/domix/brand/domix_logo.svg" alt="DOMIX" width="2000" height="600" decoding="async"></span>
 
         <div class="home-hero-copy">
             <h1 class="home-hero-wordmark-wrap">
@@ -47,13 +64,13 @@
                 <img class="home-hero-wordmark home-hero-wordmark-outline" src="images/domix/brand/domix-outline.webp" srcset="images/domix/brand/domix-outline.webp 1920w" sizes="(max-width: 900px) 82vw, 780px" alt="" aria-hidden="true" width="1920" height="576" decoding="async">
             </h1>
             <p class="home-hero-subline">DJ &amp; PRODUCER</p>
-            <div class="home-hero-genres" aria-label="Genres">
+            <div class="home-hero-genres" role="group" aria-label="Genres">
                 <span>TECH HOUSE</span>
                 <span>DRUM &amp; BASS</span>
                 <span>TECHNO</span>
             </div>
-            <div class="home-hero-socials" aria-label="Social links">
-                <a href="https://www.instagram.com/domix.dj" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tooltip="Instagram"><img src="images/social/instagram-icon.webp" alt="" width="3000" height="3000" decoding="async"></a>
+            <div class="home-hero-socials" role="group" aria-label="Social links">
+                <a href="https://www.instagram.com/domix.dj" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tooltip="Instagram"><img src="images/social/instagram-icon.webp" alt="" width="512" height="512" decoding="async"></a>
                 <a href="https://www.tiktok.com/@domix.dj" target="_blank" rel="noopener noreferrer" aria-label="TikTok" data-tooltip="TikTok"><img src="images/social/tiktok-icon.svg" alt="" width="150" height="150" decoding="async"></a>
                 <a href="https://soundcloud.com/domix_dj" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" data-tooltip="SoundCloud"><img src="images/social/soundcloud-icon.webp" alt="" width="512" height="512" decoding="async"></a>
                 <a href="https://linktr.ee/domix.dj" target="_blank" rel="noopener noreferrer" aria-label="All Socials" data-tooltip="All Socials"><img src="images/social/linktree-more.svg" alt="" width="150" height="150" decoding="async"></a>
@@ -66,7 +83,7 @@
         </a>
 
         <div class="domix-equipment-wrapper">
-            <img src="images/domix/hero/equipment.webp" srcset="images/domix/hero/equipment.webp 1920w" sizes="(max-width: 900px) 100vw, 1080px" alt="Domix equipment" class="domix-equipment" width="1920" height="1280" loading="eager" decoding="async" fetchpriority="high">
+            <img src="images/domix/hero/equipment.webp" srcset="images/domix/hero/equipment.webp 1920w" sizes="(max-width: 900px) 100vw, 1080px" alt="DOMIX equipment" class="domix-equipment" width="1920" height="1280" loading="eager" decoding="async" fetchpriority="high">
         </div>
 
         <nav class="desktop-hero-nav" aria-label="Primary navigation">
@@ -98,7 +115,7 @@
                 </div>
 
                 <div class="played-at-showcase">
-                    <div class="played-at-list" aria-label="Vergangene Event Highlights">
+                    <div class="played-at-list" role="group" aria-label="Vergangene Event Highlights">
                         <a class="played-at-card" href="shows.html#the-blowing-marchegg-show" data-event="1">
                             <span class="played-at-meta">03.10.2026</span>
                             <span class="played-at-name">THE BLOWING</span>
@@ -137,7 +154,7 @@
                     </div>
 
                     <div class="played-at-media-column">
-                        <div class="played-at-media" aria-label="Event Bilder">
+                        <div class="played-at-media" role="group" aria-label="Event Bilder">
                             <a class="played-at-image-card" href="shows.html#the-blowing-marchegg-show" data-event="1" aria-label="THE BLOWING Event ansehen">
                                 <img src="images/domix/events/THE%20BLOWING%20Marchegg%202026/The-Blowing-1.webp" srcset="images/domix/events/THE%20BLOWING%20Marchegg%202026/The-Blowing-1.webp 1920w" sizes="(max-width: 1100px) 50vw, 34vw" alt="THE BLOWING Marchegg 2026" width="1920" height="1440" loading="lazy" decoding="async">
                             </a>
@@ -202,7 +219,7 @@
                     <span class="listen-book-kicker">BOOKING</span>
                     <h2>READY FOR YOUR NEXT EVENT?</h2>
                     <p>Available for festivals, clubs, proms and more, DOMIX adapts each performance to the setting, time slot and audience.</p>
-                    <div class="booking-list" aria-label="Available for">
+                    <div class="booking-list" role="group" aria-label="Available for">
                         <span>AVAILABLE FOR</span>
                         <ul>
                             <li>FESTIVALS</li>
@@ -241,11 +258,11 @@
             <div class="site-footer-partner">
                 <span>Official Partner</span>
                 <span aria-hidden="true">&bull;</span>
-                <a href="https://www.marchfelderbank.at/" target="_blank" rel="noopener noreferrer" aria-label="Visit Marchfelder Bank"><img src="images/domix/partners/marchfelder-bank-logo.png" alt="Marchfelder Bank" width="21072" height="3150" loading="lazy" decoding="async"></a>
+                <a href="https://www.marchfelderbank.at/" target="_blank" rel="noopener noreferrer" aria-label="Visit Marchfelder Bank"><img src="images/domix/partners/marchfelder-bank-logo.webp" alt="Marchfelder Bank" width="3512" height="525" loading="lazy" decoding="async"></a>
             </div>
 
             <nav class="site-footer-socials" aria-label="Social links">
-                <a href="https://www.instagram.com/domix.dj" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/social/instagram-icon.webp" alt="" width="3000" height="3000" loading="lazy" decoding="async"></a>
+                <a href="https://www.instagram.com/domix.dj" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/social/instagram-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
                 <a href="https://www.tiktok.com/@domix.dj" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok-icon.svg" alt="" width="150" height="150" loading="lazy" decoding="async"></a>
                 <a href="https://soundcloud.com/domix_dj" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud"><img src="images/social/soundcloud-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
             </nav>
