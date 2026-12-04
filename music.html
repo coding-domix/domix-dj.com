@@ -31,7 +31,7 @@
 <body class="subpage-body" data-page-loader="true">
     <main class="subpage-main">
         <header class="hero subpage-hero shows-hero music-hero">
-            <a class="brand" href="index.html" aria-label="DOMIX Home"><img src="images/domix/brand/domix_logo.svg" alt="Domix" width="2000" height="600" decoding="async"></a>
+            <a class="brand" href="index.html" aria-label="DOMIX Home"><img src="images/domix/brand/domix_logo.svg" alt="DOMIX" width="2000" height="600" decoding="async"></a>
 
             <nav class="desktop-hero-nav" aria-label="Primary navigation">
                 <a href="index.html">HOME</a>
@@ -135,11 +135,11 @@
             <div class="site-footer-partner">
                 <span>Official Partner</span>
                 <span aria-hidden="true">&bull;</span>
-                <a href="https://www.marchfelderbank.at/" target="_blank" rel="noopener noreferrer" aria-label="Visit Marchfelder Bank"><img src="images/domix/partners/marchfelder-bank-logo.png" alt="Marchfelder Bank" width="21072" height="3150" loading="lazy" decoding="async"></a>
+                <a href="https://www.marchfelderbank.at/" target="_blank" rel="noopener noreferrer" aria-label="Visit Marchfelder Bank"><img src="images/domix/partners/marchfelder-bank-logo.webp" alt="Marchfelder Bank" width="3512" height="525" loading="lazy" decoding="async"></a>
             </div>
 
             <nav class="site-footer-socials" aria-label="Social links">
-                <a href="https://www.instagram.com/domix.dj" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/social/instagram-icon.webp" alt="" width="3000" height="3000" loading="lazy" decoding="async"></a>
+                <a href="https://www.instagram.com/domix.dj" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/social/instagram-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
                 <a href="https://www.tiktok.com/@domix.dj" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok-icon.svg" alt="" width="150" height="150" loading="lazy" decoding="async"></a>
                 <a href="https://soundcloud.com/domix_dj" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud"><img src="images/social/soundcloud-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
             </nav>
@@ -745,6 +745,20 @@
             updateFeaturedWaveformProgress();
         }
 
+        function esc(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getMediaDimensions(src) {
+            // Fallback keeps the page rendering if a new cover is added without dimensions.
+            return mediaDimensions[src] || [1080, 1080];
+        }
+
         function renderFeatured(releases) {
             const release = releases.find(function (item) { return item.featured; });
             if (!release) {
@@ -754,23 +768,23 @@
                 return;
             }
 
-            const dimensions = mediaDimensions[release.cover];
+            const dimensions = getMediaDimensions(release.cover);
             featuredReleaseContainer.innerHTML = `
-                <button class="music-featured-cover" type="button" data-featured-preview-toggle data-release-title="${release.title}" aria-label="Play preview of ${release.title}" aria-pressed="false">
-                    <img src="${release.cover}" srcset="${release.cover} ${dimensions[0]}w" sizes="(max-width: 900px) 100vw, 396px" alt="${release.title} cover" width="${dimensions[0]}" height="${dimensions[1]}" loading="lazy" decoding="async">
+                <button class="music-featured-cover" type="button" data-featured-preview-toggle data-release-title="${esc(release.title)}" aria-label="Play preview of ${esc(release.title)}" aria-pressed="false">
+                    <img src="${esc(release.cover)}" srcset="${esc(release.cover)} ${dimensions[0]}w" sizes="(max-width: 900px) 100vw, 396px" alt="${esc(release.title)} cover" width="${dimensions[0]}" height="${dimensions[1]}" loading="lazy" decoding="async">
                     <span class="music-play-icon" aria-hidden="true"></span>
                 </button>
                 <div class="music-featured-content">
-                    <p class="music-track-category">${release.featuredCategory || `${categoryLabels[release.category]} / ${release.genre}`}</p>
-                    <h3>${release.featuredTitle || release.title}</h3>
+                    <p class="music-track-category">${esc(release.featuredCategory || `${categoryLabels[release.category]} / ${release.genre}`)}</p>
+                    <h3>${esc(release.featuredTitle || release.title)}</h3>
                     <dl class="music-track-details">
-                        <div><dt>${release.featuredPrimaryLabel || 'Tempo'}</dt><dd>${release.featuredPrimaryValue || release.tempo}</dd></div>
-                        <div><dt>${release.featuredSecondaryLabel || 'Genre'}</dt><dd>${release.featuredSecondaryValue || release.genre}</dd></div>
+                        <div><dt>${esc(release.featuredPrimaryLabel || 'Tempo')}</dt><dd>${esc(release.featuredPrimaryValue || release.tempo)}</dd></div>
+                        <div><dt>${esc(release.featuredSecondaryLabel || 'Genre')}</dt><dd>${esc(release.featuredSecondaryValue || release.genre)}</dd></div>
                     </dl>
                     <div class="music-waveform" role="slider" tabindex="0" aria-label="Track position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${createWaveform()}</div>
                     <div class="music-featured-actions">
-                        <button class="music-action-button music-featured-listen" type="button" data-featured-preview-toggle data-release-title="${release.title}" aria-label="Play preview of ${release.title}">LISTEN</button>
-                        <a class="music-action-button music-action-button-secondary" href="${release.soundcloudUrl || '#'}" target="_blank" rel="noopener noreferrer">SOUNDCLOUD ↗</a>
+                        <button class="music-action-button music-featured-listen" type="button" data-featured-preview-toggle data-release-title="${esc(release.title)}" aria-label="Play preview of ${esc(release.title)}">LISTEN</button>
+                        <a class="music-action-button music-action-button-secondary" href="${esc(release.soundcloudUrl || '#')}" target="_blank" rel="noopener noreferrer">SOUNDCLOUD ↗</a>
                     </div>
                 </div>
             `;
@@ -787,22 +801,22 @@
             }
 
             container.innerHTML = releases.map(function (release) {
-                const dimensions = mediaDimensions[release.cover];
+                const dimensions = getMediaDimensions(release.cover);
                 return `
-                    <div class="music-track-card-shell${release.soundcloudUrl !== '#' ? ' has-soundcloud' : ''}" data-remix-id="${release.id}" data-release-title="${release.title}">
+                    <div class="music-track-card-shell${release.soundcloudUrl !== '#' ? ' has-soundcloud' : ''}" data-remix-id="${esc(release.id)}" data-release-title="${esc(release.title)}">
                         <article class="music-track-card">
-                            <button class="music-track-cover" type="button" data-remix-preview-toggle aria-label="Play preview of ${release.title}" aria-pressed="false">
-                                <img src="${release.cover}" srcset="${release.cover} ${dimensions[0]}w" sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 364px" alt="${release.title} cover" width="${dimensions[0]}" height="${dimensions[1]}" loading="lazy" decoding="async">
+                            <button class="music-track-cover" type="button" data-remix-preview-toggle aria-label="Play preview of ${esc(release.title)}" aria-pressed="false">
+                                <img src="${esc(release.cover)}" srcset="${esc(release.cover)} ${dimensions[0]}w" sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 364px" alt="${esc(release.title)} cover" width="${dimensions[0]}" height="${dimensions[1]}" loading="lazy" decoding="async">
                                 <span class="music-play-icon" aria-hidden="true"></span>
                                 <span class="music-preview-progress" aria-hidden="true"><span></span></span>
                             </button>
                             <div class="music-track-card-body">
-                                <span class="music-track-category">${categoryLabels[release.category]} / ${release.genre}</span>
-                                <span class="music-track-title">${release.title}</span>
-                                <span class="music-track-meta">PREVIEW · ${release.duration}</span>
+                                <span class="music-track-category">${esc(`${categoryLabels[release.category]} / ${release.genre}`)}</span>
+                                <span class="music-track-title">${esc(release.title)}</span>
+                                <span class="music-track-meta">PREVIEW · ${esc(release.duration)}</span>
                                 <span class="music-track-actions">
-                                    <button class="music-track-listen" type="button" data-remix-preview-toggle aria-label="Play preview of ${release.title}" aria-pressed="false">PREVIEW</button>
-                                    ${release.soundcloudUrl !== '#' ? `<a class="music-track-soundcloud" href="${release.soundcloudUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${release.title} on SoundCloud">FULL TRACK ↗</a>` : ''}
+                                    <button class="music-track-listen" type="button" data-remix-preview-toggle aria-label="Play preview of ${esc(release.title)}" aria-pressed="false">PREVIEW</button>
+                                    ${release.soundcloudUrl !== '#' ? `<a class="music-track-soundcloud" href="${esc(release.soundcloudUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(release.title)} on SoundCloud">FULL TRACK ↗</a>` : ''}
                                 </span>
                             </div>
                         </article>
@@ -821,16 +835,16 @@
             }
 
             container.innerHTML = playlists.map(function (playlist) {
-                const dimensions = mediaDimensions[playlist.cover];
+                const dimensions = getMediaDimensions(playlist.cover);
                 return `
-                    <a class="music-track-card music-playlist-card" href="${playlist.spotifyUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${playlist.title} on Spotify">
+                    <a class="music-track-card music-playlist-card" href="${esc(playlist.spotifyUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(playlist.title)} on Spotify">
                         <span class="music-track-cover">
-                            <img src="${playlist.cover}" srcset="${playlist.cover} ${dimensions[0]}w" sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 364px" alt="${playlist.title} cover" width="${dimensions[0]}" height="${dimensions[1]}" loading="lazy" decoding="async">
+                            <img src="${esc(playlist.cover)}" srcset="${esc(playlist.cover)} ${dimensions[0]}w" sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 364px" alt="${esc(playlist.title)} cover" width="${dimensions[0]}" height="${dimensions[1]}" loading="lazy" decoding="async">
                         </span>
                         <span class="music-track-card-body">
                             <span class="music-track-category">Spotify Playlist</span>
-                            <span class="music-track-title">${playlist.title}</span>
-                            <span class="music-playlist-description">${playlist.description}</span>
+                            <span class="music-track-title">${esc(playlist.title)}</span>
+                            <span class="music-playlist-description">${esc(playlist.description)}</span>
                             <span class="music-track-listen">OPEN SPOTIFY</span>
                         </span>
                     </a>
@@ -845,20 +859,20 @@
             }
 
             container.innerHTML = releases.map(function (release) {
-                const dimensions = mediaDimensions[release.cover];
+                const dimensions = getMediaDimensions(release.cover);
                 return `
-                    <a class="music-set-card" href="${release.soundcloudUrl}"${placeholderLinkAttributes(release.soundcloudUrl)} data-preview-url="${release.previewUrl || ''}" aria-label="Listen to ${release.title}">
+                    <a class="music-set-card" href="${esc(release.soundcloudUrl)}"${placeholderLinkAttributes(release.soundcloudUrl)} data-preview-url="${esc(release.previewUrl || '')}" aria-label="Listen to ${esc(release.title)}">
                         <span class="music-set-cover">
-                            <img src="${release.cover}" srcset="${release.cover} ${dimensions[0]}w" sizes="110px" alt="${release.title} cover" width="${dimensions[0]}" height="${dimensions[1]}" loading="lazy" decoding="async">
+                            <img src="${esc(release.cover)}" srcset="${esc(release.cover)} ${dimensions[0]}w" sizes="110px" alt="${esc(release.title)} cover" width="${dimensions[0]}" height="${dimensions[1]}" loading="lazy" decoding="async">
                         </span>
                         <span class="music-set-content">
                             <span class="music-set-heading">
                                 <span>
-                                    <span class="music-track-category">${release.setType ? `${release.setType} / ${release.event}` : (release.event || categoryLabels[release.category])}</span>
-                                    <span class="music-set-title">${release.title}</span>
+                                    <span class="music-track-category">${esc(release.setType ? `${release.setType} / ${release.event}` : (release.event || categoryLabels[release.category]))}</span>
+                                    <span class="music-set-title">${esc(release.title)}</span>
                                 </span>
                             </span>
-                            <span class="music-set-meta">${release.setMeta || `${release.genre} / ${release.duration}`}</span>
+                            <span class="music-set-meta">${esc(release.setMeta || `${release.genre} / ${release.duration}`)}</span>
                             <span class="music-waveform" aria-hidden="true">${createWaveform()}</span>
                         </span>
                         <span class="music-set-action">LISTEN ↗</span>
