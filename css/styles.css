@@ -3876,7 +3876,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
 
     .home-hero-wordmark-wrap {
         width: min(58vw, 280px);
-        margin: -0.75rem 0 -0.75rem -0.95rem;
     }
 
     .home-hero-subline {
@@ -3885,12 +3884,7 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     }
 
     .home-hero-genres {
-        margin-top: 1.75rem;
         font-size: 0.74rem;
-    }
-
-    .home-hero-socials {
-        margin-top: 1.55rem;
     }
 
     .domix-equipment-wrapper {
@@ -3915,10 +3909,7 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     }
 
     .home-hero-bottom {
-        left: 14px;
-        right: 14px;
         bottom: 14px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.5rem;
         padding: 0;
         background: transparent;
@@ -3968,10 +3959,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .played-at-card {
-        min-height: 112px;
-    }
-
     .about-section {
         padding: 4rem 1rem;
     }
@@ -4005,12 +3992,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         width: 100%;
     }
 
-    .site-footer {
-        gap: 1rem;
-        padding: 1.55rem 1rem 1.8rem;
-        text-align: center;
-    }
-
     .site-footer-row,
     .site-footer-meta {
         grid-template-columns: 1fr;
@@ -4018,20 +3999,10 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         gap: 1rem;
     }
 
-    .site-footer-nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.9rem 1.35rem;
-    }
-
     .site-footer-main > p,
     .site-footer-socials,
     .site-footer-partner {
         justify-self: center;
-    }
-
-    .site-footer-meta {
-        padding-top: 1rem;
     }
 
     .subpage-hero {
@@ -4113,14 +4084,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         padding-top: 2.2rem;
     }
 
-    .music-featured-section {
-        padding-bottom: calc(4.4rem + 60px);
-    }
-
-    .shows-inner {
-        width: min(100%, 520px);
-    }
-
     .shows-inner h2 {
         font-size: clamp(2.2rem, 12vw, 3.9rem);
         white-space: nowrap;
@@ -4146,37 +4109,12 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         max-width: 620px;
     }
 
-    .music-featured-content {
-        padding: 1.15rem;
-    }
-
-    .music-featured-content h3 {
-        font-size: clamp(1.9rem, 10vw, 3.2rem);
-    }
-
     .music-track-details {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .music-card-grid {
-        gap: 0.8rem;
-    }
-
-    .music-track-card-body {
-        min-height: 170px;
-        padding: 0.9rem;
-    }
-
     .music-set-card {
-        grid-template-columns: 84px minmax(0, 1fr);
-        gap: 0.85rem;
         align-items: start;
-        min-height: 0;
-        padding: 0.85rem 0.95rem 0.95rem 1.05rem;
-    }
-
-    .music-set-cover {
-        width: 84px;
     }
 
     .music-set-heading {
@@ -4186,11 +4124,8 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
 
     .music-set-action {
         grid-column: 2;
-        justify-self: start;
-        width: 100%;
         min-width: 0;
         max-width: 132px;
-        margin-top: 0.8rem;
     }
 
     .music-set-card:hover,
@@ -4199,10 +4134,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     }
 
     .show-card {
-        grid-template-columns: 1fr;
-        gap: 0.35rem;
-        min-height: 0;
-        padding: 1rem 1.1rem 1rem 1.25rem;
         text-align: left;
     }
 
@@ -4239,32 +4170,19 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         transform: none;
     }
 
-    .recent-shows-section {
-        padding-top: 1.4rem;
-    }
-
     .recent-shows-inner h2 {
         font-size: clamp(2.2rem, 12vw, 3.9rem);
-    }
-
-    .recent-shows-list {
-        gap: 3rem;
     }
 
     .recent-show,
     .recent-show-reverse {
         grid-template-columns: 1fr;
-        gap: 1.25rem;
     }
 
     .recent-show-reverse .recent-show-image,
     .recent-show-reverse .recent-show-content {
         grid-column: auto;
         grid-row: auto;
-    }
-
-    .recent-show-image {
-        min-height: min(76vw, 380px);
     }
 
     .recent-show-image-dots {
@@ -4275,10 +4193,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     .recent-show-heading {
         display: grid;
         gap: 0.5rem;
-    }
-
-    .recent-show-heading h3 {
-        font-size: clamp(1.9rem, 10vw, 3.2rem);
     }
 
     .recent-show-heading p {
@@ -4304,10 +4218,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
 
     .show-lightbox-stage:has(.show-lightbox-preview-stack:not(:empty)) .show-lightbox-image {
         max-width: 94vw;
-    }
-
-    .show-lightbox-preview-stack {
-        display: none;
     }
 
     .show-lightbox-close {
@@ -4339,7 +4249,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     .show-lightbox-caption {
         align-items: flex-start;
         bottom: 1rem;
-        display: grid;
         gap: 0.55rem;
     }
 
@@ -4357,7 +4266,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     }
 
     .show-lightbox-dots {
-        bottom: 5rem;
         gap: 0.48rem;
     }
 
@@ -5230,13 +5138,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     .about-hero {
         height: 76vh;
         min-height: 620px;
-        padding: 155px 1rem 80px;
-    }
-
-    .about-hero::before {
-        background:
-            linear-gradient(90deg, rgba(2, 8, 23, 0.91), rgba(2, 8, 23, 0.38)),
-            linear-gradient(180deg, rgba(2, 8, 23, 0.45), transparent 30%, var(--domix-blue-deep));
     }
 
     .about-hero::after {
@@ -5245,11 +5146,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
 
     .about-hero h1 {
         font-size: clamp(4.6rem, 20vw, 7rem);
-    }
-
-    .about-hero-subline {
-        max-width: 520px;
-        font-size: 1rem;
     }
 
     .about-page-section {
@@ -5261,7 +5157,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     .about-production-layout,
     .about-partner-layout {
         grid-template-columns: 1fr;
-        gap: 2.8rem;
     }
 
     .about-sound .about-media {
@@ -5275,14 +5170,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
 
     .about-media-wide {
         height: min(76vw, 480px);
-    }
-
-    .about-facts {
-        padding: 0 1rem;
-    }
-
-    .about-facts-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .about-facts-list > div {
@@ -5317,10 +5204,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
     .about-approach .about-services article + article {
         padding-top: 2rem;
         border-top: 1px solid rgba(255, 246, 249, 0.09);
-    }
-
-    .about-partner-logo {
-        min-height: 220px;
     }
 
 }
@@ -6015,25 +5898,12 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         gap: 2.8rem;
     }
 
-    .contact-direct .contact-page-inner {
-        gap: 3rem;
-    }
-
     .contact-heading-split {
         align-items: start;
-        margin-bottom: 3.3rem;
     }
 
     .contact-heading-split > p {
         max-width: 650px;
-    }
-
-    .contact-email {
-        font-size: clamp(2rem, 7vw, 3.5rem);
-    }
-
-    .contact-type-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .contact-type-grid li:nth-child(3n + 1) {
@@ -6048,23 +5918,10 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         grid-template-columns: 1fr;
     }
 
-    .contact-value-grid article,
-    .contact-value-grid article:first-child,
-    .contact-value-grid article:last-child {
-        padding: 2.5rem 0;
-    }
-
-    .contact-value-grid article + article {
-        border-left: 0;
-    }
-
     .contact-value-grid h3 {
         min-height: 0;
     }
 
-    .contact-shows-link {
-        justify-self: start;
-    }
 }
 
 @media (max-width: 620px) {
@@ -6157,12 +6014,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         pointer-events: none;
     }
 
-    .desktop-hero-nav,
-    .subpage-hero .desktop-hero-nav,
-    .music-hero .desktop-hero-nav {
-        display: none;
-    }
-
     .site-footer-nav a,
     .site-footer-socials a,
     .site-footer-partner a {
@@ -6212,10 +6063,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         gap: 0;
         overflow-x: auto;
         scrollbar-width: none;
-    }
-
-    .show-lightbox-dots {
-        max-width: calc(100vw - 7rem);
     }
 
     .recent-show-image-dots::-webkit-scrollbar,
@@ -6340,10 +6187,6 @@ html.screen-ratio-16-10 .domix-equipment-wrapper::after {
         grid-column: span 3;
         min-height: 48px;
         font-size: 0.62rem;
-    }
-
-    .played-at-section {
-        padding-top: 4.5rem;
     }
 
     .played-at-media {
