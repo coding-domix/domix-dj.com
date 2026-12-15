@@ -5,12 +5,14 @@ Diese Skripte gehören zur technischen Prüfung, nicht zur Website-Laufzeit. Die
 ## Werkzeuge vorbereiten
 
 ```powershell
-npm install --prefix output/playwright/tools --cache output/playwright/npm-cache --no-audit --no-fund --save-exact playwright@1.64.0 lighthouse@13.5.0 sharp@0.35.5 pixelmatch@8.0.0 pngjs@7.0.0
+npm install --prefix output/playwright/tools --cache output/playwright/npm-cache --no-audit --no-fund --save-exact playwright@1.65.2 lighthouse@13.7.0 sharp@0.35.6 pixelmatch@8.0.0 pngjs@7.0.0
 $env:PLAYWRIGHT_BROWSERS_PATH="$PWD/output/playwright/browsers"
 node output/playwright/tools/node_modules/playwright/cli.js install firefox webkit
 node scripts/audit/snapshot-baseline.mjs
 node scripts/audit/server.mjs
 ```
+
+Stand Dezember 2026 aktualisierte Werkzeugversionen. Der gespeicherte Oktober-Audit wurde mit Playwright 1.64.0, Lighthouse 13.5.0 und Sharp 0.35.5 erstellt; `verify-results.mjs` prüft deshalb weiterhin Lighthouse 13.5.0 für genau diese Berichte.
 
 Der Server bleibt in diesem Terminal aktiv. Er bindet ausschließlich an `127.0.0.1`. Port 4173 liefert den unveränderten Ausgangscommit, Port 4174 den Arbeitsstand. Er ist ein lokales Testwerkzeug, kein Produktionsserver. Er emuliert gleiche Textkompression, Byte-Ranges und Cachezeiten für beide Stände; seine Header sind keine Hostingkonfiguration.
 
